@@ -1,0 +1,26 @@
+- name: Copy Dockerfile
+  copy:
+    src: Dockerfile
+    dest: /home/ubuntu/Dockerfile
+
+- name: Copy index.html
+  copy:
+    src: index.html
+    dest: /home/ubuntu/index.html
+
+- name: Build nginx image
+  community.docker.docker_image:
+    name: "{{ nginx_image_name }}"
+    build:
+      path: /home/ubuntu
+    source: build
+    state: present
+
+
+- name: Run nginx container
+  community.docker.docker_container:
+    name: "{{ nginx_container_name }}"
+    image: "{{ nginx_image_name }}"
+    ports:
+      - "80:80"
+
